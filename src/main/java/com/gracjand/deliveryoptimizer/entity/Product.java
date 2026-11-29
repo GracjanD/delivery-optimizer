@@ -7,7 +7,7 @@ import java.util.Objects;
 
 @Entity
 @Table(name = "products")
-public class Product implements Comparable<Product> {
+public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -57,12 +57,6 @@ public class Product implements Comparable<Product> {
     @Override
     public int hashCode() {
         return Product.class.hashCode();
-    }
-
-
-    @Override
-    public int compareTo(Product other) {
-        return name.compareTo(other.getName());
     }
 
     @Override
