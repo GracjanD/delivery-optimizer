@@ -16,30 +16,30 @@ public class ProductService {
 
     private final ProductRepository productRepository;
 
-    public ProductService(ProductRepository productRepository){
+    public ProductService(ProductRepository productRepository) {
         this.productRepository = productRepository;
     }
 
     @Transactional
-    public ProductResponse create(String name, BigDecimal price){
+    public ProductResponse create(String name, BigDecimal price) {
         Product product = new Product(name, price);
         return toProductResponse(productRepository.save(product));
     }
 
-    public List<ProductResponse> getAll(){
+    public List<ProductResponse> getAll() {
         return productRepository.findAll().stream()
                 .map(this::toProductResponse)
                 .toList();
     }
 
-    public ProductResponse getById(Long id){
+    public ProductResponse getById(Long id) {
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
         return toProductResponse(product);
     }
 
     @Transactional
-    public ProductResponse update(Long id, String name, BigDecimal price){
+    public ProductResponse update(Long id, String name, BigDecimal price) {
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
         product.setName(name);
@@ -48,22 +48,22 @@ public class ProductService {
     }
 
     @Transactional
-    public ProductResponse patch(Long id, String name, BigDecimal price){
+    public ProductResponse patch(Long id, String name, BigDecimal price) {
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
-        if(name != null) product.setName(name);
-        if(price != null) product.setPrice(price);
+        if (name != null) product.setName(name);
+        if (price != null) product.setPrice(price);
         return toProductResponse(product);
     }
 
     @Transactional
-    public void deleteById(Long id){
+    public void deleteById(Long id) {
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
         productRepository.delete(product);
     }
 
-    private ProductResponse toProductResponse(Product product){
+    private ProductResponse toProductResponse(Product product) {
         return new ProductResponse(
                 product.getId(),
                 product.getName(),

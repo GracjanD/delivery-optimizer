@@ -19,9 +19,10 @@ public class Product implements Comparable<Product> {
     @Column(precision = 10, scale = 2, nullable = false)
     private BigDecimal price;
 
-    public Product(){}
+    public Product() {
+    }
 
-    public Product(String name, BigDecimal price){
+    public Product(String name, BigDecimal price) {
         this.name = name;
         this.price = price;
     }
@@ -47,14 +48,14 @@ public class Product implements Comparable<Product> {
     }
 
     @Override
-    public boolean equals(Object obj){
-        if(obj == this) return true;
-        if(!(obj instanceof Product other)) return false;
+    public boolean equals(Object obj) {
+        if (obj == this) return true;
+        if (!(obj instanceof Product other)) return false;
         return id != null && Objects.equals(id, other.getId());
     }
 
     @Override
-    public int hashCode(){
+    public int hashCode() {
         return Product.class.hashCode();
     }
 
