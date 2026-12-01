@@ -2,6 +2,7 @@ package com.gracjand.deliveryoptimizer.service;
 
 import com.gracjand.deliveryoptimizer.dto.ProductResponse;
 import com.gracjand.deliveryoptimizer.entity.Product;
+import com.gracjand.deliveryoptimizer.exception.ProductDuplicateException;
 import com.gracjand.deliveryoptimizer.exception.ProductNotFoundException;
 import com.gracjand.deliveryoptimizer.repository.ProductRepository;
 import org.springframework.stereotype.Service;
@@ -22,6 +23,9 @@ public class ProductService {
 
     @Transactional
     public ProductResponse create(String name, BigDecimal price) {
+        if (productRepository.existsByName(name)) {
+            throw new ProductDuplicateException(name);
+        }
         Product product = new Product(name, price);
         return toProductResponse(productRepository.save(product));
     }

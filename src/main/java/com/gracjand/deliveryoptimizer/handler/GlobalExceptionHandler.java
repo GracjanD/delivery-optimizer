@@ -1,5 +1,6 @@
 package com.gracjand.deliveryoptimizer.handler;
 
+import com.gracjand.deliveryoptimizer.exception.ProductDuplicateException;
 import com.gracjand.deliveryoptimizer.exception.ProductNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -30,6 +31,13 @@ public class GlobalExceptionHandler {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Request body validation failed");
         problemDetail.setTitle("Invalid Request Body");
         problemDetail.setProperty("errors", fieldErrors);
+        return problemDetail;
+    }
+
+    @ExceptionHandler(ProductDuplicateException.class)
+    public ProblemDetail handleConflict(ProductDuplicateException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        problemDetail.setTitle("Product already exists");
         return problemDetail;
     }
 }
