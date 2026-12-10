@@ -46,6 +46,9 @@ public class ProductService {
     public ProductResponse update(Long id, String name, BigDecimal price) {
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
+        if(productRepository.existsByNameAndIdNot(name, id)) {
+            throw new ProductDuplicateException(name);
+        }
         product.setName(name);
         product.setPrice(price);
         return toProductResponse(product);
@@ -55,6 +58,9 @@ public class ProductService {
     public ProductResponse patch(Long id, String name, BigDecimal price) {
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
+        if(name != null && productRepository.existsByNameAndIdNot(name, id)) {
+            throw new ProductDuplicateException(name);
+        }
         if (name != null) product.setName(name);
         if (price != null) product.setPrice(price);
         return toProductResponse(product);
